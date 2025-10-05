@@ -15,6 +15,103 @@
 
 #include "philo.h"
 
+void	free_fork(t_philo *philo, bool left)
+{
+	if (left)
+	{
+		pthread_mutex_lock(philo->l_fork);
+		philo->l_fork_used = false;
+		pthread_mutex_unlock(philo->l_fork);
+	}
+	else
+	{
+		pthread_mutex_lock(philo->r_fork);
+		*philo->r_fork_used = false;
+		pthread_mutex_unlock(philo->r_fork);
+	}
+}
+
+void	take_fork(t_philo *philo, bool left)
+{
+	if (left)
+	{
+		pthread_mutex_lock(philo->l_fork);
+		philo->l_fork_used = true;
+		pthread_mutex_unlock(philo->l_fork);
+		lock_and_print(philo->id, "has taken a fork", philo->data);
+	}
+	else
+	{
+		pthread_mutex_lock(philo->r_fork);
+		*philo->r_fork_used = true;
+		pthread_mutex_unlock(philo->r_fork);
+		lock_and_print(philo->id, "has taken a fork", philo->data);
+	}
+}
+
+bool	fork_is_free(t_philo *philo, bool left)
+{
+	if (left)
+	{
+		pthread_mutex_lock(philo->l_fork);
+		if (philo->l_fork_used)
+		{
+			pthread_mutex_unlock(philo->l_fork);
+			return (false);
+		}
+		pthread_mutex_unlock(philo->l_fork);
+	}
+	else
+	{
+		pthread_mutex_lock(philo->r_fork);
+		if (philo->r_fork_used)
+		{
+			pthread_mutex_unlock(philo->r_fork);
+			return (false);
+		}
+		pthread_mutex_unlock(philo->r_fork);
+	}
+	return (true);
+}
+
+// void	eating(t_philo *philo)
+// {
+// 	if (philo->data->nb_philo == 1)
+// 	{
+// 		if (fork_is_free(philo, true))
+// 			take_fork(philo, true);
+// 		pthread_mutex_lock(philo->l_fork);
+// 		lock_and_print(philo->id, "has taken a fork", philo->data);
+// 		ft_usleep(philo->data->t_die * 1000);
+// 		pthread_mutex_unlock(philo->l_fork);
+// 		return ;
+// 	}
+// 	if (philo->id % 2 == 0)
+// 	{
+// 		pthread_mutex_lock(philo->r_fork);
+// 		lock_and_print(philo->id, "has taken a fork", philo->data);
+// 		pthread_mutex_lock(philo->l_fork);
+// 		lock_and_print(philo->id, "has taken a fork", philo->data);
+// 	}
+// 	else
+// 	{
+// 		pthread_mutex_lock(philo->l_fork);
+// 		lock_and_print(philo->id, "has taken a fork", philo->data);
+// 		pthread_mutex_lock(philo->r_fork);
+// 		lock_and_print(philo->id, "has taken a fork", philo->data);
+// 	}
+// 	lock_and_print(philo->id, "is eating", philo->data);
+// 	pthread_mutex_lock(&philo->mtx->eat);
+// 	philo->t_last_eat = get_time_ms();
+// 	if (philo->nb_meal >= philo->data->must_eat && philo->data->must_eat != -1)
+// 		philo->finish = true;
+// 	ft_usleep(philo->data->t_eat * 1000);
+// 	philo->nb_meal++;
+// 	pthread_mutex_unlock(&philo->mtx->eat);
+// 	pthread_mutex_unlock(philo->l_fork);
+// 	pthread_mutex_unlock(philo->r_fork);
+// }
+
 void	eating(t_philo *philo)
 {
 	if (philo->data->nb_philo == 1)
@@ -27,18 +124,22 @@ void	eating(t_philo *philo)
 	}
 	if (philo->id % 2 == 0)
 	{
-		pthread_mutex_lock(philo->r_fork);
-		lock_and_print(philo->id, "has taken a fork", philo->data);
-		pthread_mutex_lock(philo->l_fork);
-		lock_and_print(philo->id, "has taken a fork", philo->data);
+		if (fork_is_free(philo, true))
+			take_fork(philo, true);
+		if (fork_is_free(philo, false))
+			take_fork(philo, false);
+		lock_and_print(philo->id, "is eating", philo->data);
+		free_fork(philo, true);
+		free_fork(philo, false);
 	}
 	else
 	{
-		pthread_mutex_lock(philo->l_fork);
-		// bool
-		lock_and_print(philo->id, "has taken a fork", philo->data);
-		pthread_mutex_lock(philo->r_fork);
-		lock_and_print(philo->id, "has taken a fork", philo->data);
+		if (fork_is_free(philo, false))
+			take_fork(philo, false);
+		if (fork_is_free(philo, true))
+			take_fork(philo, true);
+		free_fork(philo, true);
+		free_fork(philo, false);
 	}
 	lock_and_print(philo->id, "is eating", philo->data);
 	pthread_mutex_lock(&philo->mtx->eat);
@@ -78,7 +179,7 @@ void	*routine(void *args)
 			return (NULL);
 		lock_and_print(philo->id, "is thinking", philo->data);
 		if (philo->data->t_die - philo->data->t_eat > philo->data->t_eat + philo->data->t_sleep)
-			usleep(philo->data->t_eat * 1000);
+			ft_usleep(philo->data->t_eat * 1000);
 		usleep(50);
 	}
 	return (NULL);
