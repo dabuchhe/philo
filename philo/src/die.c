@@ -6,7 +6,7 @@
 /*   By: dabuchhe <dabuchhe@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 22:29:02 by dabuchhe          #+#    #+#             */
-/*   Updated: 2025/10/05 18:03:21 by dabuchhe         ###   ########lyon.fr   */
+/*   Updated: 2025/10/05 19:20:41 by dabuchhe         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ int	check_time_to_die(t_philo *philo)
 			printf("%lld ", get_time_ms() - philo->data->t_start);
 			printf("%d died\n", philo->id + 1);
 		}
-		philo->data->philo_died = 1;
 		philo->data->end_simu = true;
 		pthread_mutex_unlock(&philo->mtx->death);
 		lock_and_print(philo->id, "died", philo->data);

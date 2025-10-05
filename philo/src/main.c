@@ -38,7 +38,8 @@ void	join_threads(t_data *data)
 	i = 0;
 	while (i < data->nb_philo)
 	{
-		pthread_join(data->philo[i].thread, NULL);
+		if (data->philo[i].thread)
+			pthread_join(data->philo[i].thread, NULL);
 		i++;
 	}
 }
@@ -69,6 +70,6 @@ int	main(int ac, char **av)
 	if (init_all(av, &data))
 		return (1);
 	if (launch_routine(&data))
-		return (1);
+		return (clean_exit(1, &data));
 	return (clean_exit(0, &data));
 }

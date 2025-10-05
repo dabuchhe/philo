@@ -72,15 +72,12 @@ typedef struct s_philo
 
 typedef struct s_data
 {
-	bool		*forks;
 	int			nb_philo;
 	int			t_die;
 	int			t_eat;
 	int			t_sleep;
 	int			must_eat;
 	long long	t_start;
-	long long	t_interval;
-	bool		philo_died;
 	bool		end_simu;
 	t_philo		*philo;
 	t_mutex		mtx;

@@ -13,8 +13,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "philo.h"
 #include <limits.h>
-#include <philo.h>
 
 int	atoi_secure(char *str)
 {

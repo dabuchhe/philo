@@ -14,8 +14,6 @@
 /* ************************************************************************** */
 
 #include "philo.h"
-#include <pthread.h>
-#include <unistd.h>
 
 static int	init_mutex(t_data *data)
 {
@@ -38,7 +36,7 @@ static int	init_mutex(t_data *data)
 	i = 0;
 	while (i < data->nb_philo)
 	{
-		if (pthread_mutex_init(&data->mtx.fork[i], NULL))
+		if (w_pthread_mutex_init(&data->mtx.fork[i]))
 			return (1);
 		i++;
 	}
@@ -92,7 +90,6 @@ static int	init_data(char **av, t_data *data)
 	}
 	else
 		data->must_eat = -1;
-	data->philo_died = false;
 	data->end_simu = false;
 	data->t_start = 0;
 	return (0);
