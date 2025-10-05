@@ -15,14 +15,12 @@
 
 #include "philo.h"
 
-
 void	lock_and_print(int id, char *mess, t_data *data)
 {
 	pthread_mutex_lock(&data->mtx.death);
 	pthread_mutex_lock(&data->mtx.print);
 	if (data->end_simu == false)
-	{	
-
+	{
 		printf("%lld ", get_time_ms() - data->t_start);
 		printf("%d ", id + 1);
 		printf("%s\n", mess);

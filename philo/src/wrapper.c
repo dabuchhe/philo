@@ -15,16 +15,6 @@
 
 #include "philo.h"
 
-int	w_pthread_join(pthread_t *thread, t_data *data)
-{
-	int	err;
-
-	err = pthread_join(*thread, NULL);
-	if (err)
-		lock_and_print_err("pthread_join", &data->mtx.print);
-	return (err);
-}
-
 int	w_pthread_create(pthread_t *thread, void *routine, void *args, t_data *data)
 {
 	int	err;
@@ -35,22 +25,12 @@ int	w_pthread_create(pthread_t *thread, void *routine, void *args, t_data *data)
 	return (err);
 }
 
-int	w_pthread_mutex_destroy(pthread_mutex_t *mutex, t_data *data)
-{
-	int	err;
-
-	err = pthread_mutex_destroy(mutex);
-	if (err)
-		lock_and_print_err("pthread_mutex_destroy", &data->mtx.print);
-	return (err);
-}
-
-int	w_pthread_mutex_init(pthread_mutex_t *mutex, t_data *data)
+int	w_pthread_mutex_init(pthread_mutex_t *mutex)
 {
 	int	err;
 
 	err = pthread_mutex_init(mutex, NULL);
 	if (err)
-		lock_and_print_err("pthread_mutex_init", &data->mtx.print);
+		write(2, "Error : pthread_mutex_init failed !\n", 36);
 	return (err);
 }

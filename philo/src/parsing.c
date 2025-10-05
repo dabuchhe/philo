@@ -82,7 +82,7 @@ bool	arg_is_valid(int ac, char **av)
 			is_valid = false;
 		if (!is_numeric(av[i]))
 			is_valid = false;
-		if (atoi_secure(av[i]) < 0)
+		if (atoi_secure(av[i]) <= 0)
 			is_valid = false;
 		i++;
 	}

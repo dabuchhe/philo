@@ -21,13 +21,13 @@ static int	init_mutex(t_data *data)
 {
 	int	i;
 
-	if (pthread_mutex_init(&data->mtx.print, NULL))
+	if (w_pthread_mutex_init(&data->mtx.print))
 		return (1);
-	if (pthread_mutex_init(&data->mtx.death, NULL))
+	if (w_pthread_mutex_init(&data->mtx.death))
 		return (1);
-	if (pthread_mutex_init(&data->mtx.start, NULL))
+	if (w_pthread_mutex_init(&data->mtx.start))
 		return (1);
-	if (pthread_mutex_init(&data->mtx.eat, NULL))
+	if (w_pthread_mutex_init(&data->mtx.eat))
 		return (1);
 	data->mtx.fork = malloc(sizeof(pthread_mutex_t) * data->nb_philo);
 	if (!data->mtx.fork)
@@ -66,7 +66,8 @@ static int	init_philo(t_data *data)
 		data->philo[i].l_fork = &data->mtx.fork[i];
 		data->philo[i].r_fork = &data->mtx.fork[(i + 1) % data->nb_philo];
 		data->philo[i].l_fork_used = false;
-		data->philo[i].r_fork_used = &data->philo[(i + 1) % data->nb_philo].l_fork_used;
+		data->philo[i].r_fork_used = &data->philo[(i + 1)
+			% data->nb_philo].l_fork_used;
 		i++;
 	}
 	return (0);
@@ -75,8 +76,11 @@ static int	init_philo(t_data *data)
 static int	init_data(char **av, t_data *data)
 {
 	data->nb_philo = atoi_secure(av[1]);
-	if (data->nb_philo <= 0)
-		return (1); // error message ?
+	if (data->nb_philo <= 0 || data->nb_philo > 250)
+	{
+		write(2, "Error: Bad arguments\n", 21);
+		return (1);
+	}
 	data->t_die = atoi_secure(av[2]);
 	data->t_eat = atoi_secure(av[3]);
 	data->t_sleep = atoi_secure(av[4]);

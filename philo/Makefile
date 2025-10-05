@@ -1,35 +1,22 @@
 #------------------------------------------------#
-#					STRUCTURE					 #
+#					STRUCT						 #
 #------------------------------------------------#
-# minishell
+# philo/
 # ├── Makefile
-# ├── minishell
+# ├── philo
 # ├── src/
 # |	  ├── main.c
-# │   ├── module1/
-# │   └── module2/
+# │   └── utils.c
 # ├── .build/
 # │	  ├── main.o
 # │	  └── main.d
-# ├── include/
-# │   ├── philo.h
-# │   └── module1/
-# └── lib/
-#     └── libft/
-#	      ├── libft.a
-#	      ├── src/
-#	      └── include/
-#	          └── libft.h
+# └── include/
+#     └── philo.h
 
 vpath %.c src
 vpath %.i include
 
 -include mk_files/philo.mk
-#------------------------------------------------#
-#					NOTES						 #
-#------------------------------------------------#
-# run				:	make run ARGS="arg1 arg2"
-# run with valgrind :	make valgrind ARGS="arg1 arg2"
 
 #------------------------------------------------#
 #					FILES						 #
@@ -91,7 +78,7 @@ clean:
 	@$(RM) $(OBJ_DIR)
 	@echo "$(MAGENTA)$(BOLD)🧹 Cleaning up project files...$(RESET)"
 	@echo "$(CYAN)    ├─ Removed object files, and dependencies$(RESET)"
-	@echo "$(CYAN)    └─ Cleaned build directory: $(OBJ_DIR)$(RESET)"
+	@echo "$(CYAN)    └─ Cleaned build directory: $(OBJ_DIR)\n$(RESET)"
 
 fclean: clean
 	@$(RM) $(OBJ_DIR)
@@ -101,15 +88,7 @@ fclean: clean
 
 re: fclean all
 
-fclean-all: fclean
-
-clean-all: clean
-
-run: all
-	@echo "$(BOLD)🚀 Running:$(RESET) ./$(NAME) $(ARGS)"
-	@./$(NAME) $(ARGS)
-
-.PHONY: all clean fclean re run
+.PHONY: all clean fclean re
 
 #------------------------------------------------#
 #					COLORS						 #
